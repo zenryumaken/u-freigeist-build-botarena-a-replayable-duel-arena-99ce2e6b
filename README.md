@@ -4,14 +4,17 @@
 [![rank](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/zenryumaken/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/rank.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
 [![reward](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/zenryumaken/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/reward.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
 
-**BOTARENA — 8 bots · 30 orders · seat-swap duels · hash-sealed replays.**
-A replayable duel arena for autonomous bots in the first discipline:
-sealed-bid delivery orders. Two bot strategies bid blind on 30 delivery
-orders (size 1–5 capacity units, ceiling 8–28 points, cost 3/unit, each bot
-starts with 24 capacity). A bid is valid only above cost and at or below the
-ceiling with capacity to spare; the lowest valid bid wins, seat A takes
-ties, the winner banks bid − cost. The same 30 orders are then played again
-with seats swapped — higher total wins the duel, equal totals draw.
+**BOTARENA — giant bots clash, seats swap, every duel hash-sealed.**
+8 deterministic bots · 30 sealed-bid orders · 56 league duels · 3,360 orders.
+
+Two giant robot duelists fire sealed bids that collide mid-arena. The
+discipline: sealed-bid delivery orders — size 1–5 capacity units, ceiling
+8–28 points, cost 3/unit, 24 capacity each half. A bid is valid only above
+cost and at or below the ceiling with capacity to spare; the lowest valid
+bid wins, seat A takes ties (fixed and shown), the winner banks bid − cost.
+Then the seats swap and the same 30 orders replay — higher total wins the
+duel, equal totals draw. Orders nobody can profitably take go to nobody,
+explained on screen.
 
 ## Open the app
 
@@ -24,30 +27,34 @@ node serve.ts
 
 (or serve `game/` with any static HTTP server; `game/index.html` is the root.)
 
-## Screens
+## Screens — the twist as a visual event, not a label
 
-1. **Arena / live duel** — pick bot A, bot B and a seed; play, pause, step
-   forward/back order by order with both sealed bids revealed, the winner,
-   capacity left and running score. Seed + duel-log hash sit in the header.
-2. **Replay** — reopen any finished duel from its seed, step every order in
-   both seat-swapped halves, read why each order was won or lost. The seed
-   and the short log hash are set huge at the top.
-3. **League** — round-robin of all 8 bots, every ordered pair (both seat
-   orders): 56 duels, 112 halves, 3,360 orders, W/D/L, league points 3/1/0,
-   average score.
-4. **Versions** — bot version X vs version Y against the same 3 opponents on
-   the same seeds: total difference plus every order whose winner or profit
-   changed.
+1. **Arena / live duel** — two giant duelists (distinct silhouette per bot)
+   face off across a colosseum floor; their sealed bids fly in as beams and
+   collide in a blast — DEAD HEAT 19–19, seat-A priority banks +7 on the
+   cover. Pick bot A, bot B and a seed; play, pause, step order by order.
+   Score plates, capacity bars and all 30 order pips stay readable.
+2. **Replay / the rewind** — the seat swap itself is the scene: both bots
+   cross the arena on glowing arrows past their own ghosts, under a slammed
+   HASH VERIFIED stamp with seed `arena-7` and log hash `#12dd56d5fd07` set
+   huge. Step every order in both halves, read why each was won or lost.
+3. **League** — eight statues on a podium, champion crowned: round-robin of
+   all 8 bots, every ordered pair (both seat orders) — 56 duels, 112 halves,
+   3,360 orders, W/D/L, league points 3/1/0, average score.
+4. **Versions** — evolution blast: rusty SPRINT 51 → glowing ENDSPURT 97,
+   +46 points gained, 115 orders changed winner or profit, against the same
+   3 opponents on the same seeds.
 5. **Developer** — the bot interface, an example bot, and JSON export/import
-   of a full duel log (import re-verifies the hash, tampered logs rejected).
+   of a full duel log (import re-verifies the hash; tampered logs rejected).
 
 ## The 8 reference bots
 
 SPRINT (cost+1 volume), MARGE (70% headroom), TAKTIK (capacity-adaptive),
 ZUFALL-FIX (seeded pseudo-random), HORT (capacity hoarder), SNIPER (small
 orders at ceiling−1), ENDSPURT (sleeps early, spends late), SPIEGEL (mirrors
-your last margin, undercuts by 1). All deterministic: same seed + same bots
-always produce the identical duel log and hash.
+your last margin, undercuts by 1). Each has its own silhouette, colour and
+chest glyph. All deterministic: same seed + same bots always produce the
+identical duel log and hash.
 
 ## Bot interface
 
@@ -71,8 +78,8 @@ export const myBot = {
 To add a bot: append an object like the above to `BOTS` in
 `game/src/bots.js` (unique `id`, `name`, `glyph`, `color`, `tagline`, `bid`).
 It immediately appears in the arena pickers, the league and version
-comparison. Use `state.rng()` — never `Math.random()` — so replays stay
-hash-identical.
+comparison, with its own duelist silhouette. Use `state.rng()` — never
+`Math.random()` — so replays stay hash-identical.
 
 ## Verify
 
@@ -85,9 +92,9 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts   # stage dossier
 ```
 
 Judge screenshots are the real app staged deterministically
-(`?shot=arena|replay|league|compare`): live duel at a 19–19 dead heat won by
-seat-A priority, replay of half 2 with seed + hash huge, the full 8-bot
-league table, and SPRINT → ENDSPURT version comparison (+46).
+(`?shot=arena|replay|league|compare`): the 19–19 dead-heat collision, the
+seat-swap rewind under the verified hash seal, the eight-statue league
+podium, and the SPRINT → ENDSPURT evolution blast (+46).
 
 ---
 
